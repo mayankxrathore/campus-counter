@@ -1,35 +1,37 @@
 # Campus Counter
 
-Built by **Mayank Rathore**.
+A mobile-friendly billing and inventory app for a campus stationery shop. Add products to a bill, track stock, and print receipts, all from your browser.
 
-A small billing and inventory app for a campus stationery shop. It runs entirely in the browser with HTML, CSS, JavaScript and IndexedDB. Six sample products let you try a sale immediately.
+**[Try the live demo →](https://mayankxrathore.github.io/campus-counter/)** · Built by **Mayank Rathore**
 
-## Run on Windows
+## What you can do
 
-Extract the project, open its folder in VS Code and run this command in the terminal:
+- **Counter:** Search the shelf, adjust quantities, and see the total update in rupees. Buttons respond to taps, and the total animates when it changes. The app respects your device’s reduced-motion setting.
+- **Stock:** Add products, edit prices and quantities, and spot low-stock and sold-out items.
+- **Receipts:** Complete a sale to update stock and save a numbered receipt. Open or print a past receipt from the **Receipts** tab.
+
+## Try a sample sale
+
+1. Add **1 Practical notebook** and **2 Blue gel pens**. The total is **₹85.00**.
+2. Select **Complete sale**. The app saves the receipt and updates stock.
+3. On a fresh demo, **Stock** will now show **17 notebooks** and **30 pens**. Open **Receipts** to see or print the bill.
+
+## Run locally
+
+Open the project folder in VS Code and run:
 
 ```powershell
 py -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit http://localhost:8000. If your Python launcher is named python, use python in place of py.
-
-## Try a sale
-
-1. Add a practical notebook and two blue gel pens. The bill should total ₹85.
-2. Select **Complete sale**. The app saves a numbered receipt, reduces stock and opens the printable receipt.
-3. Open **Stock**. The sample notebook now has 17 units and the pen has 30. Edit a quantity to 5 to see the low-stock alert, or add a new item.
-4. Refresh and open **Receipts** to see the saved sale. Changing a product price later keeps earlier receipt prices intact.
+Then open [http://localhost:8000](http://localhost:8000). Use `python` instead of `py` if needed. No build step or backend is required.
 
 ## How it works
 
-- `index.html` and `style.css` define the counter, stock room, receipt view and print layout.
-- `app.js` handles the interface and IndexedDB transactions. Checkout reads current stock, checks the cart and saves the sale with the inventory update.
-- `domain.js` calculates bills in integer paise. Each receipt stores a snapshot of the item names, quantities and prices.
-- `node --test billing.test.js` runs the billing checks with Node.js 18 or newer.
+Built with HTML, CSS, JavaScript, and IndexedDB. Inventory and receipts stay in the current browser, not in a shared database. Clearing site data removes those records. Prices are calculated in whole paise, and saved receipts retain the prices at the time of sale.
 
-The app saves data in this browser for this site address. The cart lasts for the current page session. Clearing site data removes saved inventory and receipts. A published demo gives each visitor their own sample shop.
+Run the billing tests with Node.js 18 or newer:
 
-## Publish on GitHub
-
-Create an empty repository named `campus-counter`. Upload the extracted files with `index.html` and `README.md` in the repository root, then commit. For a live demo, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, and save.
+```sh
+node --test billing.test.js
+```
