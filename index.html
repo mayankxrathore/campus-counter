@@ -1,6 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Counter</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand"><b>CC</b><span>Campus Counter<small class="byline">Built by Mayank Rathore</small></span></div><nav aria-label="Main"><button data-page="counter">Counter</button><button data-page="stock">Stock</button><button data-page="history">Receipts</button></nav></header>
-<main><div id="message" role="status"></div>
-<section id="counter"><h1>Billing counter</h1><div class="columns"><article><h2>Stationery shelf</h2><input id="search" type="search" aria-label="Search stationery" placeholder="Search stationery"><div id="shelf"></div></article><article><h2>Current bill</h2><div id="cart"></div><div class="total">Total <strong id="total"></strong></div><button class="primary" id="checkout">Complete sale</button></article></div></section>
-<section id="stock" hidden><h1>Stock room</h1><div class="columns"><article><h2>Inventory</h2><div id="inventory"></div></article><article><h2 id="formTitle">Add an item</h2><form id="product"><label>Item name<input name="title" maxlength="60" required></label><label>Price in rupees<input name="price" type="number" min="0.01" max="99999" step=".01" required></label><label>Units on shelf<input name="units" type="number" min="0" max="99999" required></label><button class="primary">Save item</button><button type="button" id="cancel">Clear form</button></form></article></div></section>
-<section id="history" hidden><h1>Receipts</h1><div class="columns"><article><h2>Sales history</h2><div id="sales"></div></article><article id="slip"><h2>Sale details</h2><div id="receipt"></div></article></div></section></main><script src="domain.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112e25">
+<meta name="description" content="A campus stationery counter for quick bills, stock management, and printable receipts.">
+<title>Campus Counter</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="domain.js"></script>
+<script defer src="app.js?v=2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CC</span><div>Campus Counter<small>Built by Mayank Rathore</small></div></div>
+    <nav aria-label="Main"><button data-page="counter" aria-controls="counter">Counter</button><button data-page="stock" aria-controls="stock">Stock</button><button data-page="history" aria-controls="history">Receipts</button></nav>
+  </div>
+</header>
+<main class="shell">
+  <div id="message" role="status" aria-atomic="true"></div>
+  <section id="counter" aria-labelledby="counter-title">
+    <div class="hero">
+      <div><p class="eyebrow">STATIONERY DESK</p><h1 id="counter-title">Billing counter</h1><p>Find stationery, build a bill, and get a receipt in a few taps.</p></div>
+      <span class="hero-tag"><span aria-hidden="true"></span> Campus store</span>
+    </div>
+    <div class="columns">
+      <article><div class="card-head"><div><p class="card-label">PRODUCTS</p><h2>Stationery shelf</h2></div><span class="badge" id="shelf-count"></span></div>
+        <div class="article-body"><input id="search" type="search" aria-label="Search stationery" placeholder="Search stationery…" autocomplete="off"><div id="shelf"></div></div>
+      </article>
+      <article class="bill"><div class="card-head"><div><p class="card-label">CHECKOUT</p><h2>Current bill</h2></div><span class="badge" id="cart-count"></span></div>
+        <div class="article-body"><div id="cart"></div><div class="total">Total <strong id="total"></strong></div><button class="primary" id="checkout">Complete sale <span aria-hidden="true">→</span></button></div>
+      </article>
+    </div>
+  </section>
+  <section id="stock" aria-labelledby="stock-title" hidden>
+    <div class="hero"><div><p class="eyebrow">PRODUCT MANAGEMENT</p><h1 id="stock-title">Stock room</h1><p>Update prices and quantities, and spot items that are running low.</p></div><span class="hero-tag" id="stock-count"></span></div>
+    <div class="columns">
+      <article><div class="card-head"><div><p class="card-label">PRODUCTS</p><h2>Inventory</h2></div></div><div class="article-body"><div id="inventory"></div></div></article>
+      <article><div class="card-head"><div><p class="card-label">PRODUCT DETAILS</p><h2 id="formTitle">Add an item</h2></div></div>
+        <div class="article-body"><form id="product"><label>Item name<input name="title" maxlength="60" required></label><label>Price in rupees<input name="price" type="number" min="0.01" max="99999" step=".01" inputmode="decimal" required></label><label>Units on shelf<input name="units" type="number" min="0" max="99999" inputmode="numeric" required></label><div class="form-actions"><button class="primary">Save item</button><button type="button" id="cancel">Clear form</button></div></form></div>
+      </article>
+    </div>
+  </section>
+  <section id="history" aria-labelledby="history-title" hidden>
+    <div class="hero"><div><p class="eyebrow">SALES RECORD</p><h1 id="history-title">Receipts</h1><p>Review completed sales and print a copy of any receipt.</p></div><span class="hero-tag" id="sales-count"></span></div>
+    <div class="columns history-columns">
+      <article><div class="card-head"><div><p class="card-label">COMPLETED SALES</p><h2>Sales history</h2></div></div><div class="article-body"><div id="sales"></div></div></article>
+      <article id="slip"><div class="card-head"><div><p class="card-label">RECEIPT</p><h2>Sale details</h2></div></div><div class="article-body"><div id="receipt"></div></div></article>
+    </div>
+  </section>
+  <footer>Stock and receipts are saved in this browser.</footer>
+</main>
+</body>
+</html>
